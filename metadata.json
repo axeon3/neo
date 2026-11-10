@@ -1,5 +1,5 @@
 {
-  "name": "NeoWS Telemetry Test Hub",
+  "name": "neo",
   "description": "Testing Portal for Near-Earth Object (NEO) Telemetry Dashboard.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
