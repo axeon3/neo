@@ -32,23 +32,20 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4/MkuR90kms2OuiQZiyvug2L2Q/y0r6eaGQ+2wnsL3mXY
+      uses: actions/checkout@
 
     # Initializes the CodeQL tools with optional matrix keys
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@WzuN5BLpyBRUumSd1EcZPQ81zB5faszSCBx/8IsVHwc
+      uses: github/codeql-action/init@
       with:
         languages: ${{ matrix.language }}
 
     # Runs compilation rules dynamically ONLY when explicitly set in matrix properties
     - name: Autobuild
       if: matrix.build-mode == 'autobuild'
-      uses: github/codeql-action/autobuild@WzuN5BLpyBRUumSd1EcZPQ81zB5faszSCBx/8IsVHwc
+      uses: 
 
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@WzuN5BLpyBRUumSd1EcZPQ81zB5faszSCBx/8IsVHwc # v4.38.3
+      uses: github/codeql-action/analyze@v4.38.3
       with:
         category: "/language:${{ matrix.language }}"
-
-
-
