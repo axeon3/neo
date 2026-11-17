@@ -1,0 +1,43 @@
+name: Generate SBOM
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sbom:
+    name: Syft SBOM Generation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate SPDX JSON SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: "."
+          format: "spdx-json"
+          output-file: "luna-x-sbom.spdx.json"
+          artifact-name: "luna-x-sbom.spdx.json"
+          dependency-snapshot: true
+          upload-artifact: true
+          upload-release-assets: true
+
+      - name: Generate CycloneDX JSON SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: "."
+          format: "cyclonedx-json"
+          output-file: "luna-x-sbom.cdx.json"
+          artifact-name: "luna-x-sbom.cdx.json"
+          upload-artifact: true
+          upload-release-assets: true
